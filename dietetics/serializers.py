@@ -8,7 +8,7 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Remplace username par mail
+        # Replace username with mail
         del self.fields['username']
         self.fields['mail'] = serializers.EmailField()
 
@@ -33,28 +33,22 @@ class UsersSerializer(serializers.ModelSerializer):
 class FoodsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Foods
-        fields = ['id', 'alim_nom_fr', 'energie_reg_ue_kcal', 'proteines', 'lipides', 'glucides', 
-                 'sucres', 'fibres', 'ags', 'agmi', 'agpi', 'cholesterol', 'alcool',
-                 'sodium', 'potassium', 'phosphore', 'fer', 'calcium', 'vitamine_d', 'personal_db']
-
-class FoodbasesCreateSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Foodbases
-        fields = ['title']
+        fields = ['id', 'alim_nom_fr', 'energie_reg_ue_kcal', 'proteines', 'lipides', 'glucides', 'sucres', 
+                 'fibres', 'ags', 'agmi', 'agpi', 'cholesterol', 'alcool', 'sodium', 'potassium', 
+                 'phosphore', 'fer', 'calcium', 'vitamine_d', 'personal_db', 'created_at', 'updated_at']
+        read_only_fields = ['id']
 
 class FoodbasesSerializer(serializers.ModelSerializer):
-    foods = FoodsSerializer(many = True, read_only=True)
+    foods = FoodsSerializer(many=True, read_only=True)
 
     class Meta:
         model = Foodbases
-        # fields = ['id', 'title', 'user', 'created_at']
-        read_only_fields = ['id', 'created_at']
+        read_only_fields = ['id', 'created_at', 'updated_at']
         exclude = ['user']
 
 class CommentsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Comments
-        # fields = ['id', 'description', 'user', 'is_visible', 'created_at']
         read_only_fields = ['id', 'created_at']
         exclude = ['user']
 
@@ -62,18 +56,22 @@ class ImcHistoriesSerializer(serializers.ModelSerializer):
     class Meta:
         model = ImcHistories
         fields = ['weight', 'height', 'created_at']
+        read_only_fields = ['created_at']
 
 class DejHistoriesSerializer(serializers.ModelSerializer):
     class Meta:
         model = DejHistories
         fields = ['weight', 'height', 'age', 'nap', 'gender', 'created_at']
+        read_only_fields = ['created_at']
 
 class UndernutritionAdultHistoriesSerializer(serializers.ModelSerializer):
     class Meta:
         model = UndernutritionAdultHistories
         fields = ['weight', 'height', 'previous_weight', 'previous_weight_date', 'albuminemia', 'sarcopenia', 'etiological_food_intakes', 'etiological_absorption', 'etiological_agression', 'created_at']
+        read_only_fields = ['created_at']
 
 class UndernutritionSeniorHistoriesSerializer(serializers.ModelSerializer):
     class Meta:
         model = UndernutritionSeniorHistories
         fields = ['weight', 'height', 'previous_weight', 'previous_weight_date', 'albuminemia', 'sarcopenia', 'etiological_food_intakes', 'etiological_absorption', 'etiological_agression', 'created_at']
+        read_only_fields = ['created_at']
